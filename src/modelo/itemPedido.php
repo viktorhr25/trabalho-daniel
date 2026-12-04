@@ -21,22 +21,27 @@ class itemPedido
     {
         return $this->quantidade;
     }
+    private function validarQuantidade(int $quantidade): void
+    {
+        if ($quantidade <= 0) {
+            throw new InvalidArgumentException("A quantidade deve ser maior que zero.");
+        }
+    }
 
     public function aumentarQuantidade(int $qtd): void
     {
-        if ($qtd <= 0) {
-            throw new InvalidArgumentException("A quantidade deve ser maior que zero.");
-        }
-
+        $this->validarQuantidade($qtd);
         $this->quantidade += $qtd;
     }
 
-    public function diminuirQuantidade(int $qtd):void
+    public function diminuirQuantidade(int $qtd): void
     {
-        if($this->quantidade - $qtd <= 0){
-            throw new InvalidArgumentException("A quantidade não pode ser menor ou igual a zero."); #lança uma mensagem de erro caso a quantidade digitada seja menor ou igual a zero
-        }
-        $this->quantidade -= $qtd;
+        $this->validarQuantidade($qtd);
+
+        $restante = $this->quantidade - $qtd;
+        $this->validarQuantidade($restante);
+
+        $this->quantidade = $restante;
     }
 
     public function calcularSubtotal(): float
