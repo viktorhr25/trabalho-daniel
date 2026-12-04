@@ -22,8 +22,12 @@ class itemPedido
         return $this->quantidade;
     }
 
-    public function aumentarQuantidade(int $qtd):void
+    public function aumentarQuantidade(int $qtd): void
     {
+        if ($qtd <= 0) {
+            throw new InvalidArgumentException("A quantidade deve ser maior que zero.");
+        }
+
         $this->quantidade += $qtd;
     }
 
